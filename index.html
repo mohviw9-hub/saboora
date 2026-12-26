@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سبّورتي — السبورة الذكية المجانية للمعلمين والدروس</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d9488'/%3E%3Crect x='6' y='8' width='20' height='13' rx='2' fill='none' stroke='white' stroke-width='2.5'/%3E%3Cpath d='M11 25h10M16 21v4' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="سبورة إلكترونية مجانية وسريعة للمعلمين والطلاب: أقلام ناعمة، أشكال هندسية، محاور رياضيات، ليزر للشرح، مسطرة، مؤقت للحصة، صفحات متعددة، وخطط اشتراك مرنة بدون إعلانات." />
+  <link rel="canonical" href="https://mohviw9-hub.github.io/saboora/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="سبّورتي — السبورة الذكية المجانية للمعلمين والدروس" />
+  <meta property="og:description" content="سبورة إلكترونية مجانية وسريعة للمعلمين والطلاب: أقلام ناعمة، أشكال هندسية، مسطرة، مؤقت، ورموز رياضيات بدون تسجيل دخول." />
+  <meta property="og:url" content="https://mohviw9-hub.github.io/saboora/" />
+  <meta property="og:locale" content="ar_AR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-group">
+        <div class="brand" title="سبّورتي">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="13" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+              <path d="M7 11c1.5-2 3-2 4.5 0s3 2 5-1"/>
+            </svg>
+          </span>
+          <span class="brand-name" data-i18n="brand">سبّورتي</span>
+        </div>
+        <input id="lessonTitle" class="lesson-title-input" type="text" value="درس جديد" aria-label="عنوان الدرس" />
+        <span id="activePlanBadge" class="plan-badge hide-md">مجاني</span>
+      </div>
+
+      <div class="topbar-group">
+        <button id="undoBtn" class="icon-btn" title="تراجع (Ctrl+Z)" aria-label="تراجع">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button id="redoBtn" class="icon-btn" title="إعادة (Ctrl+Y)" aria-label="إعادة">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
+        <span class="divider-v hide-md"></span>
+        <button id="bgBtn" class="icon-btn subtle-border" title="خلفية السبورة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+          <span class="hide-md" data-i18n="boardBg">الخلفية</span>
+        </button>
+        <button id="mathBtn" class="icon-btn subtle-border" title="رموز الرياضيات والفيزياء">
+          <span style="font-weight:800;font-size:14px;">π∑</span>
+        </button>
+        <button id="timerBtn" class="icon-btn subtle-border" title="مؤقت الحصة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+          <span id="timerTopLabel" class="hide-md" data-i18n="timer">مؤقت</span>
+        </button>
+      </div>
+
+      <div class="topbar-group">
+        <button id="langBtn" class="icon-btn hide-md" title="تبديل اللغة">EN</button>
+        <button id="focusBtn" class="icon-btn hide-md" title="وضع العرض والتركيز (F)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button id="exportBtn" class="icon-btn subtle-border" title="حفظ وتصدير">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hide-md" data-i18n="export">تصدير</span>
+        </button>
+        <button id="shareBtn" class="icon-btn subtle-border hide-md" title="مشاركة السبورة مع الطلاب">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span data-i18n="share">مشاركة</span>
+        </button>
+        <button id="plansBtn" class="icon-btn cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+          <span data-i18n="plans">الخطط</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="workspace">
+      <div id="canvasStage" class="canvas-stage">
+        <canvas id="boardCanvas"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+
+        <!-- Empty board subtle hint -->
+        <div id="emptyHint" class="empty-hint">
+          <div style="font-size:17px;font-weight:800;margin-bottom:4px;" data-i18n="hintTitle">ابدأ الكتابة مباشرة ✨</div>
+          <div style="font-size:12.5px;opacity:0.8;margin-bottom:12px;" data-i18n="hintSub">سبورة مجانية واضحة للمعلمين والدروس — ارسم بالماوس أو القلم أو الإصبع</div>
+          <button id="loadSampleBtn" class="icon-btn cta" style="height:32px;font-size:12px;" data-i18n="loadSample">جرّب مثال درس رياضيات</button>
+        </div>
+
+        <!-- Inline text/note editor -->
+        <textarea id="inlineEditor" class="inline-editor" dir="auto" rows="1"></textarea>
+
+        <!-- Interactive Movable Ruler -->
+        <div id="rulerOverlay" class="ruler-overlay" style="left: 160px; top: 180px;">
+          <div class="ruler-ticks"></div>
+          <div class="ruler-controls">
+            <span id="rulerAngleLabel">0° · مسطرة</span>
+            <div style="display:flex;gap:4px;">
+              <button class="ruler-mini-btn" id="rulerRotNeg" title="تدوير عكس العقارب">-15°</button>
+              <button class="ruler-mini-btn" id="rulerRotZero" title="إعادة أفقي">0°</button>
+              <button class="ruler-mini-btn" id="rulerRotPos" title="تدوير مع العقارب">+15°</button>
+              <button class="ruler-mini-btn" id="rulerClose" title="إخفاء">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selection Floating Action Bar -->
+        <div id="selBar" class="sel-bar">
+          <button class="icon-btn" id="selEditBtn" title="تعديل النص" style="height:28px;min-width:28px;font-size:12px;display:none;">✎</button>
+          <button class="icon-btn" id="selDupBtn" title="تكرار" style="height:28px;min-width:28px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button class="icon-btn" id="selFrontBtn" title="للمقدمة" style="height:28px;min-width:28px;font-size:12px;">▲</button>
+          <button class="icon-btn" id="selBackBtn" title="للخلف" style="height:28px;min-width:28px;font-size:12px;">▼</button>
+          <button class="icon-btn" id="selDelBtn" title="حذف (Del)" style="height:28px;min-width:28px;color:#dc2626;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Color & Stroke Width Bar -->
+      <div class="style-strip" role="toolbar" aria-label="الألوان وسمك الخط">
+        <div id="colorPalette" style="display:flex;align-items:center;gap:6px;"></div>
+        <label class="color-picker-wrap" title="لون مخصص">
+          <input id="customColorInput" type="color" value="#0f172a" />
+        </label>
+        <span class="divider-v"></span>
+        <button class="size-btn" data-size="2.5" title="خط رفيع"><span class="size-dot" style="width:5px;height:5px;"></span></button>
+        <button class="size-btn active" data-size="4.5" title="خط متوسط"><span class="size-dot" style="width:9px;height:9px;"></span></button>
+        <button class="size-btn" data-size="9" title="خط عريض"><span class="size-dot" style="width:14px;height:14px;"></span></button>
+        <input id="sizeSlider" class="size-slider" type="range" min="1.5" max="24" step="0.5" value="4.5" title="تعديل سمك القلم" />
+        <span id="sizeReadout" style="font-size:11.5px;font-weight:700;min-width:26px;text-align:center;color:var(--muted-foreground, #64748b);">4.5</span>
+        <span class="divider-v" id="shapeOptsSep" style="display:none;"></span>
+        <button id="dashToggleBtn" class="icon-btn" style="height:28px;min-width:28px;font-size:11px;display:none;" title="خط متقطع">┄</button>
+        <button id="fillToggleBtn" class="icon-btn" style="height:28px;min-width:28px;font-size:11px;display:none;" title="تعبئة الشكل">◩</button>
+      </div>
+
+      <!-- Primary Drawing Tool Dock -->
+      <nav class="tool-dock" aria-label="أدوات الرسم">
+        <button class="tool-btn" data-tool="select" title="تحديد وتحريك (V)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="pan" title="تحريك اللوحة (H أو Space)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+        </button>
+        <div class="tool-sep"></div>
+        <button class="tool-btn active" data-tool="pen" title="قلم حبر ناعم (P)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="highlighter" title="قلم تظليل - هايلايتر (M)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="eraser" title="ممحاة ذكية (E)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0L21 7.6c.8.8.8 2 0 2.8L11.4 20"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="laser" title="مؤشر ليزر للشرح (L)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12"/></svg>
+        </button>
+        <div class="tool-sep"></div>
+        <button class="tool-btn" id="shapeToolBtn" data-tool="shape" title="أشكال هندسية ومحاور (S)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><circle cx="17.5" cy="17.5" r="4"/><path d="M17.5 3l4 7h-8l4-7z"/></svg>
+        </button>
+        <button class="tool-btn" data-tool="text" title="إضافة نص (T)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        </button>
+        <button class="tool-btn" id="stickyToolBtn" data-tool="sticky" title="ملاحظة لاصقة (N)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3z"/><path d="M15 3v6h6"/></svg>
+        </button>
+        <button class="tool-btn" id="imageToolBtn" title="إدراج صورة أو ورقة عمل (I)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        </button>
+        <div class="tool-sep"></div>
+        <button class="tool-btn" id="rulerToggleBtn" title="مسطرة رسم مستقيم (R)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0z"/><path d="M14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg>
+        </button>
+        <button class="tool-btn" id="clearPageBtn" title="مسح الصفحة الحالية" style="color:#dc2626;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        </button>
+      </nav>
+      <input id="imageFileInput" type="file" accept="image/*" style="display:none;" />
+
+      <!-- Shapes Popover -->
+      <div id="shapesPopover" class="popover-panel" style="top:130px;inset-inline-start:68px;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--muted-foreground, #64748b);" data-i18n="shapesTitle">اختر شكلاً هندسياً</div>
+        <div class="shape-grid">
+          <button class="tool-btn" data-shape="line" title="خط مستقيم"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="20" x2="20" y2="4"/></svg></button>
+          <button class="tool-btn" data-shape="arrow" title="سهم"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="4"/><polyline points="11 4 20 4 20 13"/></svg></button>
+          <button class="tool-btn" data-shape="darrow" title="سهم مزدوج"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg></button>
+          <button class="tool-btn" data-shape="rect" title="مستطيل"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button>
+          <button class="tool-btn" data-shape="rrect" title="مستطيل دائري"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="4"/></svg></button>
+          <button class="tool-btn" data-shape="ellipse" title="دائرة / بيضاوي"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg></button>
+          <button class="tool-btn" data-shape="triangle" title="مثلث"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 4 21 20 3 20"/></svg></button>
+          <button class="tool-btn" data-shape="rtriangle" title="مثلث قائم الزاوية"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="4 4 4 20 20 20"/></svg></button>
+          <button class="tool-btn" data-shape="diamond" title="معيّن"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 3 21 12 12 21 3 12"/></svg></button>
+          <button class="tool-btn" data-shape="axes" title="محاور إحداثيات س/ص"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><polyline points="9 6 12 3 15 6"/><polyline points="18 9 21 12 18 15"/></svg></button>
+          <button class="tool-btn" data-shape="star" title="نجمة"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button class="tool-btn" data-shape="parallelogram" title="متوازي أضلاع"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="7 6 21 6 17 18 3 18"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Sticky Note Color Picker Popover -->
+      <div id="stickyPopover" class="popover-panel" style="top:240px;inset-inline-start:68px;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--muted-foreground, #64748b);" data-i18n="stickyColor">لون الملاحظة</div>
+        <div style="display:flex;gap:8px;">
+          <button class="swatch active" data-sticky="#fef08a" style="background:#fef08a;"></button>
+          <button class="swatch" data-sticky="#bbf7d0" style="background:#bbf7d0;"></button>
+          <button class="swatch" data-sticky="#bfdbfe" style="background:#bfdbfe;"></button>
+          <button class="swatch" data-sticky="#fbcfe8" style="background:#fbcfe8;"></button>
+          <button class="swatch" data-sticky="#fed7aa" style="background:#fed7aa;"></button>
+        </div>
+      </div>
+
+      <!-- Board Background Popover -->
+      <div id="bgPopover" class="popover-panel" style="top:12px;inset-inline-end:120px;">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;" data-i18n="chooseBoard">نوع وخلفية السبورة</div>
+        <div class="bg-grid">
+          <div class="bg-card active" data-bg="white">
+            <div class="bg-thumb" style="background:#ffffff;"></div>
+            <span>أبيض نقي</span>
+          </div>
+          <div class="bg-card" data-bg="lined">
+            <div class="bg-thumb" style="background:repeating-linear-gradient(180deg,#fff 0 8px,#cbd5e1 8px 9px);"></div>
+            <span>ورق مسطّر</span>
+          </div>
+          <div class="bg-card" data-bg="grid">
+            <div class="bg-thumb" style="background:#fff;background-image:linear-gradient(#cbd5e1 1px,transparent 1px),linear-gradient(90deg,#cbd5e1 1px,transparent 1px);background-size:10px 10px;"></div>
+            <span>مربعات رياضيات</span>
+          </div>
+          <div class="bg-card" data-bg="dots">
+            <div class="bg-thumb" style="background:#fff;background-image:radial-gradient(#94a3b8 1.2px,transparent 1.2px);background-size:9px 9px;"></div>
+            <span>نقاط هندسية</span>
+          </div>
+          <div class="bg-card" data-bg="cream">
+            <div class="bg-thumb" style="background:#faf6ee;"></div>
+            <span>ورق دافئ للعين</span>
+          </div>
+          <div class="bg-card" data-bg="green">
+            <div class="bg-thumb" style="background:#1c4b39;"></div>
+            <span>سبورة خضراء</span>
+          </div>
+          <div class="bg-card" data-bg="dark">
+            <div class="bg-thumb" style="background:#18212f;"></div>
+            <span>سبورة داكنة</span>
+          </div>
+          <div class="bg-card" data-bg="arabic">
+            <div class="bg-thumb" style="background:repeating-linear-gradient(180deg,#fffdf8 0 11px,#93c5fd 11px 12px,#fffdf8 12px 17px,#fca5a5 17px 18px);"></div>
+            <span>خط عربي</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Math Symbols Floating Widget -->
+      <div id="mathWidget" class="floating-widget" style="top:64px;inset-inline-end:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:13px;font-weight:800;" data-i18n="mathSymbols">رموز سريعة للدروس</span>
+          <button id="closeMathBtn" class="icon-btn" style="height:24px;min-width:24px;font-size:12px;">✕</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted-foreground, #64748b);margin-top:2px;" data-i18n="mathHint">اضغط لإدراج الرمز على السبورة</div>
+        <div class="math-grid" id="mathGrid"></div>
+      </div>
+
+      <!-- Classroom Timer Floating Widget -->
+      <div id="timerWidget" class="floating-widget" style="top:64px;inset-inline-end:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:13px;font-weight:800;" data-i18n="classTimer">مؤقت الحصة والنشاط</span>
+          <button id="closeTimerBtn" class="icon-btn" style="height:24px;min-width:24px;font-size:12px;">✕</button>
+        </div>
+        <div id="timerDisplay" style="font-size:38px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0 6px;letter-spacing:1px;">05:00</div>
+        <div style="height:5px;border-radius:999px;background:var(--secondary, #e2e8f0);overflow:hidden;margin-bottom:10px;">
+          <div id="timerBar" style="height:100%;width:100%;background:var(--primary, #0d9488);transition:width 0.3s linear;"></div>
+        </div>
+        <div style="display:flex;gap:4px;justify-content:center;margin-bottom:10px;">
+          <button class="icon-btn subtle-border timer-preset" data-sec="60" style="height:26px;font-size:11.5px;padding:0 7px;">1د</button>
+          <button class="icon-btn subtle-border timer-preset" data-sec="180" style="height:26px;font-size:11.5px;padding:0 7px;">3د</button>
+          <button class="icon-btn subtle-border timer-preset" data-sec="300" style="height:26px;font-size:11.5px;padding:0 7px;">5د</button>
+          <button class="icon-btn subtle-border timer-preset" data-sec="600" style="height:26px;font-size:11.5px;padding:0 7px;">10د</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="timerStartBtn" class="icon-btn cta" style="flex:1;height:32px;" data-i18n="start">ابدأ</button>
+          <button id="timerResetBtn" class="icon-btn subtle-border" style="height:32px;" data-i18n="reset">إعادة</button>
+        </div>
+      </div>
+
+      <!-- Bottom Floating Controls (Pages + Zoom + Help) -->
+      <div class="bottom-controls">
+        <div class="floating-pill">
+          <button id="prevPageBtn" class="icon-btn" style="height:28px;min-width:28px;" title="الصفحة السابقة">›</button>
+          <button id="pagesOverviewBtn" class="icon-btn" style="height:28px;padding:0 8px;font-size:12px;" title="عرض كل الصفحات">
+            <span id="pageIndicator">1 / 1</span>
+          </button>
+          <button id="nextPageBtn" class="icon-btn" style="height:28px;min-width:28px;" title="الصفحة التالية">‹</button>
+          <span class="divider-v" style="height:18px;"></span>
+          <button id="addPageBtn" class="icon-btn" style="height:28px;padding:0 8px;color:var(--primary, #0d9488);" title="إضافة صفحة درس جديدة">
+            <span style="font-size:16px;line-height:1;">+</span>
+            <span class="hide-md" data-i18n="newPage">صفحة</span>
+          </button>
+        </div>
+
+        <div class="floating-pill hide-md" style="gap:6px;">
+          <span id="saveStatus" style="font-size:11.5px;color:var(--muted-foreground, #64748b);">✓ محفوظ محلياً</span>
+        </div>
+
+        <div class="floating-pill">
+          <button id="zoomOutBtn" class="icon-btn" style="height:28px;min-width:28px;" title="تصغير (-)">−</button>
+          <button id="zoomResetBtn" class="icon-btn" style="height:28px;min-width:46px;font-size:12px;font-variant-numeric:tabular-nums;" title="إعادة الحجم 100% (0)">100%</button>
+          <button id="zoomInBtn" class="icon-btn" style="height:28px;min-width:28px;" title="تكبير (+)">+</button>
+          <span class="divider-v hide-md" style="height:18px;"></span>
+          <button id="shortcutsBtn" class="icon-btn hide-md" style="height:28px;min-width:28px;" title="اختصارات لوحة المفاتيح (?)">؟</button>
+        </div>
+      </div>
+
+      <!-- Exit Focus Button -->
+      <button id="exitFocusBtn" class="icon-btn cta exit-focus-btn">✕ إنهاء العرض (Esc)</button>
+    </main>
+
+    <!-- Non-intrusive Ad Strip (AdSense-ready slot — hidden automatically in Pro plan & Presentation Mode) -->
+    <footer id="adStrip" class="ad-strip" aria-label="مساحة إعلانية">
+      <div class="ad-slot-inner">
+        <span class="ad-label">إعلان</span>
+        <span data-i18n="adText">مساحة Google AdSense بسيطة غير مزعجة — اربح من الزيارات المجانية دون تعطيل الشرح.</span>
+        <button id="adUpgradeBtn" class="ad-upgrade-link" data-i18n="removeAds">إزالة الإعلانات (Pro)</button>
+      </div>
+      <!--
+        لتفعيل إعلانات Google AdSense الحقيقية بعد رفع الموقع على دومين خاص:
+        1) أضف سكربت AdSense في <head> برقم حسابك ca-pub-XXXXXXXXXXXX
+        2) استبدل محتوى .ad-slot-inner بوسم <ins class="adsbygoogle" ...></ins>
+      -->
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Pricing / Subscription Modal -->
+  <div id="plansModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="plansTitle">
+    <div class="modal-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+        <div>
+          <h2 id="plansTitle" style="margin:0;font-size:21px;font-weight:800;">خطط سبّورتي للمعلمين والمدارس</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted-foreground, #64748b);">ابدأ مجاناً للأبد، أو اشترك لإزالة الإعلانات وإتاحة الغرف المباشرة وصفحات غير محدودة.</p>
+        </div>
+        <button class="icon-btn modal-close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;">
+        <button id="billMonthlyBtn" class="icon-btn active" style="height:30px;padding:0 12px;font-size:12px;">شهري</button>
+        <button id="billYearlyBtn" class="icon-btn subtle-border" style="height:30px;padding:0 12px;font-size:12px;">سنوي (وفّر 20%)</button>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free Plan -->
+        <div class="price-tier">
+          <div>
+            <div style="font-size:14px;font-weight:800;">المجانية (للجميع)</div>
+            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:4px;">
+              <span style="font-size:28px;font-weight:900;">$0</span>
+              <span style="font-size:12px;color:var(--muted-foreground, #64748b);">/ للأبد</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="tier-check"><span>✓</span><span>جميع الأقلام والألوان والأشكال والمسطرة</span></div>
+              <div class="tier-check"><span>✓</span><span>الليزر ومؤقت الحصة ورموز الرياضيات</span></div>
+              <div class="tier-check"><span>✓</span><span>حتى 5 صفحات دروس محفوظة محلياً</span></div>
+              <div class="tier-check"><span>✓</span><span>تصدير صورة PNG بجودة عالية</span></div>
+              <div class="tier-check" style="color:var(--muted-foreground, #64748b);"><span>•</span><span>إعلان بسيط واحد أسفل الشاشة</span></div>
+            </div>
+          </div>
+          <button id="selectFreeBtn" class="icon-btn subtle-border" style="width:100%;height:36px;">معاينة الوضع المجاني</button>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="price-tier featured">
+          <div style="position:absolute;top:-11px;inset-inline-start:16px;background:var(--primary, #0d9488);color:var(--primary-foreground, #ffffff);font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;">الأكثر طلباً للمعلمين</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;">معلم Pro</div>
+            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:4px;">
+              <span id="proPriceVal" style="font-size:28px;font-weight:900;">$5</span>
+              <span style="font-size:12px;color:var(--muted-foreground, #64748b);">/ شهرياً</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="tier-check"><span>✓</span><span><strong>بدون إعلانات نهائياً</strong></span></div>
+              <div class="tier-check"><span>✓</span><span>صفحات ودروس غير محدودة</span></div>
+              <div class="tier-check"><span>✓</span><span>مشاركة غرف تفاعلية مباشرة مع الطلاب</span></div>
+              <div class="tier-check"><span>✓</span><span>حفظ سحابي تلقائي ومزامنة بين الأجهزة</span></div>
+              <div class="tier-check"><span>✓</span><span>تصدير ملفات PDF عالية الدقة للطباعة</span></div>
+            </div>
+          </div>
+          <button id="selectProBtn" class="icon-btn cta" style="width:100%;height:36px;">جرّب وضع Pro الآن (معاينة)</button>
+        </div>
+
+        <!-- School Plan -->
+        <div class="price-tier">
+          <div>
+            <div style="font-size:14px;font-weight:800;">المدارس والمراكز</div>
+            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:4px;">
+              <span id="schoolPriceVal" style="font-size:28px;font-weight:900;">$29</span>
+              <span style="font-size:12px;color:var(--muted-foreground, #64748b);">/ شهرياً</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="tier-check"><span>✓</span><span>حتى 15 معلم بحسابات Pro</span></div>
+              <div class="tier-check"><span>✓</span><span>بدون إعلانات لكافة الطلاب</span></div>
+              <div class="tier-check"><span>✓</span><span>شعار وهوية المدرسة على السبورة</span></div>
+              <div class="tier-check"><span>✓</span><span>مكتبة قوالب ودروس مشتركة</span></div>
+              <div class="tier-check"><span>✓</span><span>دعم فني مباشر وأولوية</span></div>
+            </div>
+          </div>
+          <button id="selectSchoolBtn" class="icon-btn subtle-border" style="width:100%;height:36px;">تفعيل معاينة المدارس</button>
+        </div>
+      </div>
+
+      <p style="margin:14px 0 0;font-size:11.5px;color:var(--muted-foreground, #64748b);text-align:center;">
+        ملاحظة للمالك: هذه معاينة تفاعلية لتجربة الفرق بين المجاني (مع إعلان) و Pro (بدون إعلانات). عند الإطلاق الرسمي يتم ربطها ببوابة دفع مثل Stripe أو Paymob أو Paddle.
+      </p>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0;font-size:18px;font-weight:800;">حفظ وتصدير الدرس</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+        <button id="exportPngBtn" class="icon-btn cta" style="height:40px;justify-content:flex-start;padding:0 14px;">
+          🖼️ <span style="margin-inline-start:6px;">تنزيل الصفحة الحالية كصورة PNG عالية الدقة</span>
+        </button>
+        <button id="printPdfBtn" class="icon-btn subtle-border" style="height:40px;justify-content:flex-start;padding:0 14px;">
+          📄 <span style="margin-inline-start:6px;">طباعة أو حفظ كـ PDF</span>
+        </button>
+        <button id="exportJsonBtn" class="icon-btn subtle-border" style="height:40px;justify-content:flex-start;padding:0 14px;">
+          💾 <span style="margin-inline-start:6px;">حفظ نسخة احتياطية من كل الصفحات (JSON)</span>
+        </button>
+        <button id="importJsonBtn" class="icon-btn subtle-border" style="height:40px;justify-content:flex-start;padding:0 14px;">
+          📂 <span style="margin-inline-start:6px;">فتح درس محفوظ سابقاً (JSON)</span>
+        </button>
+        <input id="jsonFileInput" type="file" accept=".json" style="display:none;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0;font-size:18px;font-weight:800;">مشاركة السبورة مع الطلاب</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted-foreground, #64748b);margin:8px 0 12px;">
+        اختر الصلاحية وأرسل الرابط للطلاب لمتابعة الدرس أو المشاركة معك.
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button id="shareViewOnly" class="icon-btn active" style="flex:1;height:34px;">عرض فقط للطلاب</button>
+        <button id="shareCollab" class="icon-btn subtle-border" style="flex:1;height:34px;">تحرير مشترك (Pro)</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <input id="shareLinkInput" type="text" readonly dir="ltr"
+          style="flex:1;height:36px;border-radius:9px;border:1px solid var(--card-border, #e2e8f0);background:var(--background, #f1f5f9);color:var(--foreground, #0f172a);padding:0 10px;font-size:12.5px;" />
+        <button id="copyShareBtn" class="icon-btn cta" style="height:36px;">نسخ</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted-foreground, #64748b);margin:12px 0 0;">
+        * المزامنة الحية بين أجهزة متعددة تحتاج ربط خادم WebSocket أو Supabase Realtime / Liveblocks عند النشر.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pages Overview Modal -->
+  <div id="pagesModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <h3 style="margin:0;font-size:18px;font-weight:800;">صفحات الدرس</h3>
+          <span id="pagesLimitNote" style="font-size:12px;color:var(--muted-foreground, #64748b);">الخطة المجانية تدعم حتى 5 صفحات</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="modalAddPageBtn" class="icon-btn cta" style="height:32px;">+ صفحة جديدة</button>
+          <button class="icon-btn modal-close">✕</button>
+        </div>
+      </div>
+      <div id="pagesGrid" class="pages-grid"></div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0;font-size:18px;font-weight:800;">اختصارات لوحة المفاتيح</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:9px 16px;margin-top:14px;font-size:13px;">
+        <span>قلم حبر ناعم</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">P</kbd>
+        <span>قلم تظليل (هايلايتر)</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">M</kbd>
+        <span>مؤشر ليزر للشرح</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">L</kbd>
+        <span>ممحاة ذكية</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">E</kbd>
+        <span>تحديد وتحريك</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">V</kbd>
+        <span>تحريك اللوحة</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">H / Space</kbd>
+        <span>أشكال هندسية</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">S</kbd>
+        <span>إضافة نص</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">T</kbd>
+        <span>ملاحظة لاصقة</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">N</kbd>
+        <span>إظهار/إخفاء المسطرة</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">R</kbd>
+        <span>وضع العرض والتركيز</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">F</kbd>
+        <span>تراجع / إعادة</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">Ctrl+Z / Y</kbd>
+        <span>حذف العنصر المحدد</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">Delete</kbd>
+        <span>تكبير / تصغير / 100%</span><kbd style="padding:2px 7px;border-radius:6px;background:var(--secondary, #e2e8f0);font-family:monospace;">+ / - / 0</kbd>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohviw9-hub.github.io/saboora/sitemap.xml
