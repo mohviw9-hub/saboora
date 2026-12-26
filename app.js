@@ -20,32 +20,30 @@
 
       const I18N = {
         ar: {
-          brand: 'سبّورتي', boardBg: 'الخلفية', timer: 'مؤقت', export: 'تصدير',
-          share: 'مشاركة', plans: 'الخطط', newPage: 'صفحة',
+          brand: 'سبّورتي', boardBg: 'الخلفية', templates: 'القوالب', schoolLogo: 'الشعار',
+          timer: 'مؤقت', export: 'تصدير', share: 'مشاركة', plans: 'الخطط', newPage: 'صفحة',
+          aboutBtn: 'عن الموقع',
           hintTitle: 'ابدأ الكتابة مباشرة ✨',
-          hintSub: 'سبورة مجانية واضحة للمعلمين والدروس — ارسم بالماوس أو القلم أو الإصبع',
+          hintSub: 'سبورة مجانية بدون إعلانات للمعلمين والدروس — ارسم بالماوس أو القلم أو الإصبع',
           loadSample: 'جرّب مثال درس رياضيات',
           shapesTitle: 'اختر شكلاً هندسياً', stickyColor: 'لون الملاحظة',
           chooseBoard: 'نوع وخلفية السبورة', mathSymbols: 'رموز سريعة للدروس',
           mathHint: 'اضغط لإدراج الرمز على السبورة', classTimer: 'مؤقت الحصة والنشاط',
           start: 'ابدأ', pause: 'إيقاف', reset: 'إعادة',
-          saved: '✓ محفوظ محلياً',
-          adText: 'مساحة Google AdSense بسيطة غير مزعجة — اربح من الزيارات المجانية دون تعطيل الشرح.',
-          removeAds: 'إزالة الإعلانات (Pro)'
+          saved: '✓ محفوظ محلياً'
         },
         en: {
-          brand: 'Saboora', boardBg: 'Board', timer: 'Timer', export: 'Export',
-          share: 'Share', plans: 'Plans', newPage: 'Page',
+          brand: 'Saboora', boardBg: 'Board', templates: 'Templates', schoolLogo: 'Logo',
+          timer: 'Timer', export: 'Export', share: 'Share', plans: 'Plans', newPage: 'Page',
+          aboutBtn: 'About',
           hintTitle: 'Start writing right away ✨',
-          hintSub: 'A clear, free whiteboard for teachers & lessons — draw with mouse, stylus, or touch',
+          hintSub: 'A clean, ad-free whiteboard for teachers & lessons — draw with mouse, stylus, or touch',
           loadSample: 'Try a Math Lesson Demo',
           shapesTitle: 'Choose a shape', stickyColor: 'Sticky note color',
           chooseBoard: 'Board background', mathSymbols: 'Quick Math Symbols',
           mathHint: 'Click to insert onto the board', classTimer: 'Classroom Timer',
           start: 'Start', pause: 'Pause', reset: 'Reset',
-          saved: '✓ Saved locally',
-          adText: 'Clean, non-intrusive Google AdSense slot — monetize free lessons effortlessly.',
-          removeAds: 'Remove Ads (Pro)'
+          saved: '✓ Saved locally'
         }
       };
 
@@ -55,6 +53,8 @@
         title: 'درس جديد',
         plan: 'free', // 'free' | 'pro' | 'school'
         billing: 'monthly',
+        schoolName: '',
+        schoolColor: '#0d9488',
         pages: [{ id: uid(), name: 'صفحة 1', bg: 'white', objects: [] }],
         activePageIndex: 0,
         roomCode: 'SBR-' + Math.random().toString(36).slice(2, 7).toUpperCase()
@@ -700,6 +700,36 @@
           selBar.classList.remove('open');
         }
         ctx.restore();
+
+        // Optional School / Center Brand Badge (Schools plan)
+        if (state.plan === 'school' && state.schoolName && state.schoolName.trim()) {
+          ctx.save();
+          const label = state.schoolName.trim();
+          ctx.font = '800 13px "Cairo", "Segoe UI", Tahoma, sans-serif';
+          const tw = ctx.measureText(label).width;
+          const bw = tw + 30;
+          const bh = 28;
+          const bx = 18;
+          const by = 64;
+          ctx.fillStyle = dark ? 'rgba(15, 23, 42, 0.72)' : 'rgba(255, 255, 255, 0.9)';
+          ctx.strokeStyle = state.schoolColor || '#0d9488';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 999);
+          else ctx.rect(bx, by, bw, bh);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = state.schoolColor || '#0d9488';
+          ctx.beginPath();
+          ctx.arc(bx + 12, by + bh / 2, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = dark ? '#f8fafc' : '#0f172a';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.direction = hasArabic(label) ? 'rtl' : 'ltr';
+          ctx.fillText(label, bx + 22, by + bh / 2 + 0.5);
+          ctx.restore();
+        }
 
         // Empty state hint toggle
         const isEmpty = page.objects.length === 0 && !activeStroke;
@@ -1530,47 +1560,240 @@
         showToast('تم تحميل مثال درس رياضيات — جرّب تعديله أو الكتابة فوقه!');
       });
 
-      // --- Plan & Ad Monetization Sync ---
+      // --- Plan & Feature Sync (Ad-free Model) ---
+      function updateBillingPrices() {
+        const monthly = state.billing !== 'yearly';
+        document.getElementById('billMonthlyBtn').className = monthly ? 'icon-btn active' : 'icon-btn subtle-border';
+        document.getElementById('billYearlyBtn').className = monthly ? 'icon-btn subtle-border' : 'icon-btn active';
+        document.getElementById('proPriceVal').textContent = monthly ? '9 ر.س' : '7 ر.س';
+        document.getElementById('proPriceSub').textContent = monthly ? '/ شهرياً (~$2.4)' : '/ شهرياً (84 ر.س سنوياً)';
+        document.getElementById('schoolPriceVal').textContent = monthly ? '49 ر.س' : '39 ر.س';
+        document.getElementById('schoolPriceSub').textContent = monthly ? '/ شهرياً (~$13)' : '/ شهرياً (468 ر.س سنوياً)';
+      }
       function applyPlanUI() {
         const isFree = state.plan === 'free';
-        document.getElementById('adStrip').classList.toggle('hidden-ad', !isFree);
+        const isSchool = state.plan === 'school';
         const badge = document.getElementById('activePlanBadge');
         if (isFree) {
           badge.textContent = state.lang === 'ar' ? 'مجاني' : 'Free';
           badge.classList.remove('pro');
         } else {
-          badge.textContent = state.plan === 'school' ? 'Schools' : 'Pro ✨';
+          badge.textContent = isSchool ? 'Schools' : 'Pro ✨';
           badge.classList.add('pro');
         }
+        document.getElementById('schoolBrandBtn').style.display = isSchool ? 'inline-flex' : 'none';
+        updateBillingPrices();
         setTimeout(resizeCanvases, 20);
       }
       document.getElementById('plansBtn').addEventListener('click', () => openModal('plansModal'));
-      document.getElementById('adUpgradeBtn').addEventListener('click', () => openModal('plansModal'));
       document.getElementById('selectFreeBtn').addEventListener('click', () => {
         state.plan = 'free'; applyPlanUI(); scheduleSave(); closeModals();
-        showToast('تم تفعيل الوضع المجاني (مع مساحة إعلان بسيطة)');
+        showToast('تم تفعيل الوضع المجاني (بدون إعلانات!)');
       });
       document.getElementById('selectProBtn').addEventListener('click', () => {
         state.plan = 'pro'; applyPlanUI(); scheduleSave(); closeModals();
-        showToast('تم تفعيل معاينة خطة معلم Pro — تم إخفاء الإعلانات!');
+        showToast('تم تفعيل معاينة معلم Pro — تم فتح كل القوالب والصفحات غير المحدودة!');
       });
       document.getElementById('selectSchoolBtn').addEventListener('click', () => {
-        state.plan = 'school'; applyPlanUI(); scheduleSave(); closeModals();
-        showToast('تم تفعيل معاينة خطة المدارس والمراكز ✨');
+        state.plan = 'school';
+        if (!state.schoolName) state.schoolName = 'مدرستي التعليمية';
+        applyPlanUI(); scheduleSave(); closeModals(); render();
+        showToast('تم تفعيل معاينة المدارس — اضغط زر "الشعار" لتخصيص اسم مدرستك!');
       });
       document.getElementById('billMonthlyBtn').addEventListener('click', () => {
-        state.billing = 'monthly';
-        document.getElementById('billMonthlyBtn').className = 'icon-btn active';
-        document.getElementById('billYearlyBtn').className = 'icon-btn subtle-border';
-        document.getElementById('proPriceVal').textContent = '$5';
-        document.getElementById('schoolPriceVal').textContent = '$29';
+        state.billing = 'monthly'; updateBillingPrices(); scheduleSave();
       });
       document.getElementById('billYearlyBtn').addEventListener('click', () => {
-        state.billing = 'yearly';
-        document.getElementById('billYearlyBtn').className = 'icon-btn active';
-        document.getElementById('billMonthlyBtn').className = 'icon-btn subtle-border';
-        document.getElementById('proPriceVal').textContent = '$4';
-        document.getElementById('schoolPriceVal').textContent = '$23';
+        state.billing = 'yearly'; updateBillingPrices(); scheduleSave();
+      });
+
+      // --- Extra Monetization Quick Links ---
+      document.getElementById('openTemplatesFromPlans').addEventListener('click', () => {
+        renderTemplatesGrid(); openModal('templatesModal');
+      });
+      document.getElementById('openSponsorInfoBtn').addEventListener('click', () => openModal('aboutModal'));
+      document.getElementById('openSupportInfoBtn').addEventListener('click', () => openModal('aboutModal'));
+      document.getElementById('aboutBtn').addEventListener('click', () => openModal('aboutModal'));
+      document.getElementById('supportToastBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(location.href).catch(() => {});
+        showToast('تم نسخ رابط الموقع لمشاركته — شكراً لدعمك!');
+      });
+
+      // --- School Branding Modal ---
+      document.getElementById('schoolBrandBtn').addEventListener('click', () => {
+        document.getElementById('schoolNameInput').value = state.schoolName || '';
+        document.getElementById('schoolColorInput').value = state.schoolColor || '#0d9488';
+        openModal('brandModal');
+      });
+      document.getElementById('saveBrandBtn').addEventListener('click', () => {
+        state.schoolName = document.getElementById('schoolNameInput').value.trim();
+        state.schoolColor = document.getElementById('schoolColorInput').value || '#0d9488';
+        scheduleSave(); closeModals(); render();
+        showToast(state.schoolName ? 'تم تحديث شعار المدرسة على السبورة!' : 'تم إخفاء الشعار');
+      });
+      document.getElementById('clearBrandBtn').addEventListener('click', () => {
+        state.schoolName = '';
+        document.getElementById('schoolNameInput').value = '';
+        scheduleSave(); closeModals(); render();
+        showToast('تم إخفاء الشعار');
+      });
+
+      // --- Ready-to-Use Lesson Templates Library ---
+      const TEMPLATES = [
+        {
+          id: 'arabic_sheet', tier: 'free', icon: '✍️', bgPreview: '#faf6ee',
+          title: 'ورقة خط عربي وتهجئة', desc: 'سطور خط عربي واضحة مع عنوان الدرس',
+          build(cx, cy) {
+            return {
+              bg: 'arabic',
+              objects: [
+                { id: uid(), kind: 'text', x: cx - 130, y: Math.max(70, cy - 190), text: 'تدريب الخط العربي والإملاء', color: '#1d4ed8', fontSize: 28 },
+                { id: uid(), kind: 'sticky', x: cx + 190, y: Math.max(70, cy - 195), w: 170, h: 90, bg: '#fef08a', text: 'الاسم: ________\nالتاريخ: ___/___' }
+              ]
+            };
+          }
+        },
+        {
+          id: 'lesson_plan', tier: 'free', icon: '📋', bgPreview: '#f8fafc',
+          title: 'تحضير درس سريع', desc: '4 مربعات: الهدف، التمهيد، الشرح، الواجب',
+          build(cx, cy) {
+            const top = Math.max(82, cy - 165);
+            return {
+              bg: 'dots',
+              objects: [
+                { id: uid(), kind: 'text', x: cx - 110, y: top - 42, text: 'عنوان الدرس: __________', color: '#0f172a', fontSize: 26 },
+                { id: uid(), kind: 'shape', shape: 'rrect', x1: cx + 15, y1: top, x2: cx + 310, y2: top + 145, color: '#0d9488', width: 2.5, fill: true, dash: false },
+                { id: uid(), kind: 'text', x: cx + 170, y: top + 14, text: '1. أهداف الدرس', color: '#0d9488', fontSize: 19 },
+                { id: uid(), kind: 'shape', shape: 'rrect', x1: cx - 310, y1: top, x2: cx - 15, y2: top + 145, color: '#1d4ed8', width: 2.5, fill: true, dash: false },
+                { id: uid(), kind: 'text', x: cx - 140, y: top + 14, text: '2. التمهيد', color: '#1d4ed8', fontSize: 19 },
+                { id: uid(), kind: 'shape', shape: 'rrect', x1: cx + 15, y1: top + 165, x2: cx + 310, y2: top + 310, color: '#ea580c', width: 2.5, fill: true, dash: false },
+                { id: uid(), kind: 'text', x: cx + 180, y: top + 179, text: '3. خطوات الشرح', color: '#ea580c', fontSize: 19 },
+                { id: uid(), kind: 'shape', shape: 'rrect', x1: cx - 310, y1: top + 165, x2: cx - 15, y2: top + 310, color: '#7c3aed', width: 2.5, fill: true, dash: false },
+                { id: uid(), kind: 'text', x: cx - 160, y: top + 179, text: '4. التقويم والواجب', color: '#7c3aed', fontSize: 19 }
+              ]
+            };
+          }
+        },
+        {
+          id: 'comparison', tier: 'free', icon: '⚖️', bgPreview: '#f8fafc',
+          title: 'مقارنة بين مفهومين', desc: 'جدول من عمودين للمراجعة والمقارنات',
+          build(cx, cy) {
+            const top = Math.max(85, cy - 170);
+            return {
+              bg: 'white',
+              objects: [
+                { id: uid(), kind: 'text', x: cx - 95, y: top - 38, text: 'مقارنة سريعة', color: '#0f172a', fontSize: 28 },
+                { id: uid(), kind: 'shape', shape: 'line', x1: cx, y1: top + 12, x2: cx, y2: top + 320, color: '#0f172a', width: 3, fill: false, dash: false },
+                { id: uid(), kind: 'shape', shape: 'line', x1: cx - 300, y1: top + 64, x2: cx + 300, y2: top + 64, color: '#0f172a', width: 3, fill: false, dash: false },
+                { id: uid(), kind: 'text', x: cx + 95, y: top + 20, text: 'المفهوم الأول', color: '#0d9488', fontSize: 22 },
+                { id: uid(), kind: 'text', x: cx - 210, y: top + 20, text: 'المفهوم الثاني', color: '#dc2626', fontSize: 22 }
+              ]
+            };
+          }
+        },
+        {
+          id: 'mind_map', tier: 'pro', icon: '🧠', bgPreview: '#f0fdfa',
+          title: 'خريطة ذهنية متفرعة', desc: 'فكرة رئيسية مع 4 تفرعات جاهزة للشرح',
+          build(cx, cy) {
+            return {
+              bg: 'dots',
+              objects: [
+                { id: uid(), kind: 'shape', shape: 'ellipse', x1: cx - 90, y1: cy - 42, x2: cx + 90, y2: cy + 42, color: '#0d9488', width: 3.5, fill: true, dash: false },
+                { id: uid(), kind: 'text', x: cx - 60, y: cy - 14, text: 'الفكرة الرئيسية', color: '#0f172a', fontSize: 20 },
+                { id: uid(), kind: 'shape', shape: 'arrow', x1: cx + 88, y1: cy - 22, x2: cx + 190, y2: cy - 95, color: '#1d4ed8', width: 2.5, fill: false, dash: false },
+                { id: uid(), kind: 'shape', shape: 'arrow', x1: cx - 88, y1: cy - 22, x2: cx - 190, y2: cy - 95, color: '#ea580c', width: 2.5, fill: false, dash: false },
+                { id: uid(), kind: 'shape', shape: 'arrow', x1: cx + 88, y1: cy + 22, x2: cx + 190, y2: cy + 95, color: '#16a34a', width: 2.5, fill: false, dash: false },
+                { id: uid(), kind: 'shape', shape: 'arrow', x1: cx - 88, y1: cy + 22, x2: cx - 190, y2: cy + 95, color: '#7c3aed', width: 2.5, fill: false, dash: false },
+                { id: uid(), kind: 'sticky', x: cx + 195, y: cy - 145, w: 145, h: 85, bg: '#bfdbfe', text: 'نقطة 1' },
+                { id: uid(), kind: 'sticky', x: cx - 340, y: cy - 145, w: 145, h: 85, bg: '#fed7aa', text: 'نقطة 2' },
+                { id: uid(), kind: 'sticky', x: cx + 195, y: cy + 65, w: 145, h: 85, bg: '#bbf7d0', text: 'نقطة 3' },
+                { id: uid(), kind: 'sticky', x: cx - 340, y: cy + 65, w: 145, h: 85, bg: '#fbcfe8', text: 'نقطة 4' }
+              ]
+            };
+          }
+        },
+        {
+          id: 'math_graph', tier: 'pro', icon: '📈', bgPreview: '#f8fafc',
+          title: 'شبكة رياضيات وإحداثيات', desc: 'محاور س/ص كبيرة مع ملاحظة للقوانين',
+          build(cx, cy) {
+            return {
+              bg: 'grid',
+              objects: [
+                { id: uid(), kind: 'text', x: cx - 110, y: Math.max(76, cy - 205), text: 'التمثيل البياني للدالة', color: '#1d4ed8', fontSize: 25 },
+                { id: uid(), kind: 'shape', shape: 'axes', x1: cx - 220, y1: cy - 150, x2: cx + 160, y2: cy + 160, color: '#0f172a', width: 3, fill: false, dash: false },
+                { id: uid(), kind: 'sticky', x: cx + 185, y: cy - 120, w: 175, h: 150, bg: '#fef08a', text: 'المعادلة:\nص = م س + ج\n\nالميل = ____\nالمقطع = ____' }
+              ]
+            };
+          }
+        },
+        {
+          id: 'quiz_sheet', tier: 'pro', icon: '📝', bgPreview: '#fffdf8',
+          title: 'اختبار أو سؤال قصير', desc: 'نموذج جاهز لأسئلة الحصة مع خانة الدرجة',
+          build(cx, cy) {
+            const top = Math.max(82, cy - 180);
+            return {
+              bg: 'lined',
+              objects: [
+                { id: uid(), kind: 'text', x: cx - 105, y: top, text: 'اختبار سريع — الصف: ___', color: '#0f172a', fontSize: 26 },
+                { id: uid(), kind: 'sticky', x: cx - 320, y: top - 6, w: 145, h: 72, bg: '#bbf7d0', text: 'الدرجة:\n     / 10' },
+                { id: uid(), kind: 'text', x: cx + 100, y: top + 85, text: 'س1: ___________________', color: '#1d4ed8', fontSize: 21 },
+                { id: uid(), kind: 'text', x: cx + 100, y: top + 185, text: 'س2: ___________________', color: '#0d9488', fontSize: 21 },
+                { id: uid(), kind: 'text', x: cx + 100, y: top + 285, text: 'س3: ___________________', color: '#dc2626', fontSize: 21 }
+              ]
+            };
+          }
+        }
+      ];
+
+      function renderTemplatesGrid() {
+        const grid = document.getElementById('templatesGrid');
+        grid.innerHTML = '';
+        TEMPLATES.forEach(tpl => {
+          const locked = tpl.tier === 'pro' && state.plan === 'free';
+          const btn = document.createElement('button');
+          btn.className = 'template-card';
+          btn.innerHTML = `
+            <div class="template-preview" style="background:${tpl.bgPreview};">
+              <span>${tpl.icon}</span>
+              <span class="template-tag ${tpl.tier === 'pro' ? 'pro' : ''}">${tpl.tier === 'pro' ? (locked ? '🔒 Pro' : 'Pro') : 'مجاني'}</span>
+            </div>
+            <div style="font-size:13.5px;font-weight:800;">${tpl.title}</div>
+            <div style="font-size:11.5px;color:var(--muted-foreground, #64748b);line-height:1.45;">${tpl.desc}</div>
+          `;
+          btn.addEventListener('click', () => {
+            if (locked) {
+              closeModals();
+              showToast('هذا القالب ضمن خطة معلم Pro (9 ر.س) — فعّل المعاينة لتجربته!');
+              openModal('plansModal');
+              return;
+            }
+            const cx = canvasStage.clientWidth / 2;
+            const cy = canvasStage.clientHeight / 2;
+            panX = 0; panY = 0; zoom = 1;
+            const data = tpl.build(cx, cy);
+            if (currentPage().objects.length > 0) {
+              if (state.plan === 'free' && state.pages.length >= FREE_PAGE_LIMIT) {
+                showToast('وصلت لحد الصفحات المجانية (5) — سيتم استبدال الصفحة الحالية');
+              } else {
+                state.pages.push({ id: uid(), name: tpl.title, bg: data.bg, objects: [] });
+                state.activePageIndex = state.pages.length - 1;
+              }
+            }
+            pushHistory();
+            currentPage().bg = data.bg;
+            currentPage().objects = data.objects;
+            buildPalette();
+            scheduleSave();
+            closeModals();
+            render();
+            showToast(`تم تجهيز قالب "${tpl.title}" بنجاح!`);
+          });
+          grid.appendChild(btn);
+        });
+      }
+      document.getElementById('templatesBtn').addEventListener('click', () => {
+        renderTemplatesGrid();
+        openModal('templatesModal');
       });
 
       // --- Export / Import ---

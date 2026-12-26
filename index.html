@@ -48,6 +48,14 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
           <span class="hide-md" data-i18n="boardBg">الخلفية</span>
         </button>
+        <button id="templatesBtn" class="icon-btn subtle-border" title="قوالب دروس جاهزة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span class="hide-md" data-i18n="templates">القوالب</span>
+        </button>
+        <button id="schoolBrandBtn" class="icon-btn subtle-border" title="شعار وهوية المدرسة" style="display:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-6 9 6-9 6-9-6z"/><path d="M21 10v6"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span class="hide-md" data-i18n="schoolLogo">الشعار</span>
+        </button>
         <button id="mathBtn" class="icon-btn subtle-border" title="رموز الرياضيات والفيزياء">
           <span style="font-weight:800;font-size:14px;">π∑</span>
         </button>
@@ -301,6 +309,8 @@
 
         <div class="floating-pill hide-md" style="gap:6px;">
           <span id="saveStatus" style="font-size:11.5px;color:var(--muted-foreground, #64748b);">✓ محفوظ محلياً</span>
+          <span class="divider-v" style="height:14px;"></span>
+          <button id="aboutBtn" class="icon-btn" style="height:24px;padding:0 6px;font-size:11.5px;color:var(--muted-foreground, #64748b);" data-i18n="aboutBtn">عن الموقع</button>
         </div>
 
         <div class="floating-pill">
@@ -315,20 +325,6 @@
       <!-- Exit Focus Button -->
       <button id="exitFocusBtn" class="icon-btn cta exit-focus-btn">✕ إنهاء العرض (Esc)</button>
     </main>
-
-    <!-- Non-intrusive Ad Strip (AdSense-ready slot — hidden automatically in Pro plan & Presentation Mode) -->
-    <footer id="adStrip" class="ad-strip" aria-label="مساحة إعلانية">
-      <div class="ad-slot-inner">
-        <span class="ad-label">إعلان</span>
-        <span data-i18n="adText">مساحة Google AdSense بسيطة غير مزعجة — اربح من الزيارات المجانية دون تعطيل الشرح.</span>
-        <button id="adUpgradeBtn" class="ad-upgrade-link" data-i18n="removeAds">إزالة الإعلانات (Pro)</button>
-      </div>
-      <!--
-        لتفعيل إعلانات Google AdSense الحقيقية بعد رفع الموقع على دومين خاص:
-        1) أضف سكربت AdSense في <head> برقم حسابك ca-pub-XXXXXXXXXXXX
-        2) استبدل محتوى .ad-slot-inner بوسم <ins class="adsbygoogle" ...></ins>
-      -->
-    </footer>
   </div>
 
   <!-- Toast Notification -->
@@ -339,15 +335,15 @@
     <div class="modal-card">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
         <div>
-          <h2 id="plansTitle" style="margin:0;font-size:21px;font-weight:800;">خطط سبّورتي للمعلمين والمدارس</h2>
-          <p style="margin:4px 0 0;font-size:13px;color:var(--muted-foreground, #64748b);">ابدأ مجاناً للأبد، أو اشترك لإزالة الإعلانات وإتاحة الغرف المباشرة وصفحات غير محدودة.</p>
+          <h2 id="plansTitle" style="margin:0;font-size:21px;font-weight:800;">خطط سبّورتي البسيطة — بدون أي إعلانات</h2>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted-foreground, #64748b);">السبورة مجانية ونظيفة للجميع. اشتراك رمزي يفتح لك القوالب الجاهزة وصفحات غير محدودة وهوية مدرستك.</p>
         </div>
         <button class="icon-btn modal-close" aria-label="إغلاق">✕</button>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;">
         <button id="billMonthlyBtn" class="icon-btn active" style="height:30px;padding:0 12px;font-size:12px;">شهري</button>
-        <button id="billYearlyBtn" class="icon-btn subtle-border" style="height:30px;padding:0 12px;font-size:12px;">سنوي (وفّر 20%)</button>
+        <button id="billYearlyBtn" class="icon-btn subtle-border" style="height:30px;padding:0 12px;font-size:12px;">سنوي (وفّر 22%)</button>
       </div>
 
       <div class="pricing-grid">
@@ -355,16 +351,16 @@
         <div class="price-tier">
           <div>
             <div style="font-size:14px;font-weight:800;">المجانية (للجميع)</div>
-            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:4px;">
-              <span style="font-size:28px;font-weight:900;">$0</span>
+            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;">
+              <span style="font-size:26px;font-weight:900;">0 ر.س</span>
               <span style="font-size:12px;color:var(--muted-foreground, #64748b);">/ للأبد</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="tier-check"><span>✓</span><span><strong>بدون أي إعلانات مزعجة</strong></span></div>
               <div class="tier-check"><span>✓</span><span>جميع الأقلام والألوان والأشكال والمسطرة</span></div>
               <div class="tier-check"><span>✓</span><span>الليزر ومؤقت الحصة ورموز الرياضيات</span></div>
-              <div class="tier-check"><span>✓</span><span>حتى 5 صفحات دروس محفوظة محلياً</span></div>
+              <div class="tier-check"><span>✓</span><span>3 قوالب دروس مجانية + 5 صفحات محلياً</span></div>
               <div class="tier-check"><span>✓</span><span>تصدير صورة PNG بجودة عالية</span></div>
-              <div class="tier-check" style="color:var(--muted-foreground, #64748b);"><span>•</span><span>إعلان بسيط واحد أسفل الشاشة</span></div>
             </div>
           </div>
           <button id="selectFreeBtn" class="icon-btn subtle-border" style="width:100%;height:36px;">معاينة الوضع المجاني</button>
@@ -372,19 +368,19 @@
 
         <!-- Pro Plan -->
         <div class="price-tier featured">
-          <div style="position:absolute;top:-11px;inset-inline-start:16px;background:var(--primary, #0d9488);color:var(--primary-foreground, #ffffff);font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;">الأكثر طلباً للمعلمين</div>
+          <div style="position:absolute;top:-11px;inset-inline-start:16px;background:var(--primary, #0d9488);color:var(--primary-foreground, #ffffff);font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;">سعر رمزي للمعلمين</div>
           <div>
             <div style="font-size:14px;font-weight:800;">معلم Pro</div>
-            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:4px;">
-              <span id="proPriceVal" style="font-size:28px;font-weight:900;">$5</span>
-              <span style="font-size:12px;color:var(--muted-foreground, #64748b);">/ شهرياً</span>
+            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;">
+              <span id="proPriceVal" style="font-size:26px;font-weight:900;">9 ر.س</span>
+              <span id="proPriceSub" style="font-size:12px;color:var(--muted-foreground, #64748b);">/ شهرياً (~$2.4)</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
-              <div class="tier-check"><span>✓</span><span><strong>بدون إعلانات نهائياً</strong></span></div>
-              <div class="tier-check"><span>✓</span><span>صفحات ودروس غير محدودة</span></div>
-              <div class="tier-check"><span>✓</span><span>مشاركة غرف تفاعلية مباشرة مع الطلاب</span></div>
-              <div class="tier-check"><span>✓</span><span>حفظ سحابي تلقائي ومزامنة بين الأجهزة</span></div>
-              <div class="tier-check"><span>✓</span><span>تصدير ملفات PDF عالية الدقة للطباعة</span></div>
+              <div class="tier-check"><span>✓</span><span>كل مميزات الخطة المجانية</span></div>
+              <div class="tier-check"><span>✓</span><span><strong>صفحات ودروس غير محدودة</strong></span></div>
+              <div class="tier-check"><span>✓</span><span><strong>مكتبة قوالب الدروس الكاملة</strong></span></div>
+              <div class="tier-check"><span>✓</span><span>روابط غرف تفاعلية ومشاركة للطلاب</span></div>
+              <div class="tier-check"><span>✓</span><span>حفظ سحابي وتصدير PDF عالي الدقة</span></div>
             </div>
           </div>
           <button id="selectProBtn" class="icon-btn cta" style="width:100%;height:36px;">جرّب وضع Pro الآن (معاينة)</button>
@@ -394,15 +390,15 @@
         <div class="price-tier">
           <div>
             <div style="font-size:14px;font-weight:800;">المدارس والمراكز</div>
-            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:4px;">
-              <span id="schoolPriceVal" style="font-size:28px;font-weight:900;">$29</span>
-              <span style="font-size:12px;color:var(--muted-foreground, #64748b);">/ شهرياً</span>
+            <div style="margin:8px 0 12px;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;">
+              <span id="schoolPriceVal" style="font-size:26px;font-weight:900;">49 ر.س</span>
+              <span id="schoolPriceSub" style="font-size:12px;color:var(--muted-foreground, #64748b);">/ شهرياً (~$13)</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:8px;">
-              <div class="tier-check"><span>✓</span><span>حتى 15 معلم بحسابات Pro</span></div>
-              <div class="tier-check"><span>✓</span><span>بدون إعلانات لكافة الطلاب</span></div>
-              <div class="tier-check"><span>✓</span><span>شعار وهوية المدرسة على السبورة</span></div>
-              <div class="tier-check"><span>✓</span><span>مكتبة قوالب ودروس مشتركة</span></div>
+              <div class="tier-check"><span>✓</span><span>حتى 20 معلم بحسابات Pro</span></div>
+              <div class="tier-check"><span>✓</span><span><strong>شعار وهوية المدرسة على السبورة</strong></span></div>
+              <div class="tier-check"><span>✓</span><span>قوالب ودروس مشتركة لكل المعلمين</span></div>
+              <div class="tier-check"><span>✓</span><span>خيار نسخة خاصة باسم المركز (White-label)</span></div>
               <div class="tier-check"><span>✓</span><span>دعم فني مباشر وأولوية</span></div>
             </div>
           </div>
@@ -410,9 +406,95 @@
         </div>
       </div>
 
-      <p style="margin:14px 0 0;font-size:11.5px;color:var(--muted-foreground, #64748b);text-align:center;">
-        ملاحظة للمالك: هذه معاينة تفاعلية لتجربة الفرق بين المجاني (مع إعلان) و Pro (بدون إعلانات). عند الإطلاق الرسمي يتم ربطها ببوابة دفع مثل Stripe أو Paymob أو Paddle.
+      <!-- Additional Revenue Options Row -->
+      <div class="extra-monetize-row">
+        <button id="openTemplatesFromPlans" class="extra-card-btn">
+          <span class="extra-card-title">📚 قوالب دروس جاهزة</span>
+          <span class="extra-card-sub">مجانية + حزم Pro للمعلمين</span>
+        </button>
+        <button id="openSponsorInfoBtn" class="extra-card-btn">
+          <span class="extra-card-title">🏫 رعاية أو نسخة خاصة</span>
+          <span class="extra-card-sub">White-label باسم مدرستك</span>
+        </button>
+        <button id="openSupportInfoBtn" class="extra-card-btn">
+          <span class="extra-card-title">☕ ادعم تطوير السبورة</span>
+          <span class="extra-card-sub">دعم اختياري بسيط</span>
+        </button>
+      </div>
+
+      <p style="margin:12px 0 0;font-size:11.5px;color:var(--muted-foreground, #64748b);text-align:center;">
+        معاينة تفاعلية لتجربة كل المميزات — عند الإطلاق الرسمي يُربط الدفع ببوابة مثل Moyasar أو Tap Payments (مدى وApple Pay) أو Paddle.
       </p>
+    </div>
+  </div>
+
+  <!-- Templates Library Modal -->
+  <div id="templatesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="templatesTitle">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <h3 id="templatesTitle" style="margin:0;font-size:19px;font-weight:800;">مكتبة قوالب الدروس الجاهزة</h3>
+          <p style="margin:3px 0 0;font-size:12.5px;color:var(--muted-foreground, #64748b);">اختر قالباً ليتم تجهيزه فوراً على السبورة في صفحة جديدة.</p>
+        </div>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <div id="templatesGrid" class="templates-grid"></div>
+    </div>
+  </div>
+
+  <!-- School Branding / White-label Modal -->
+  <div id="brandModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0;font-size:18px;font-weight:800;">شعار وهوية المدرسة على السبورة</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <p style="margin:6px 0 14px;font-size:12.5px;color:var(--muted-foreground, #64748b);">
+        يظهر اسم مدرستك أو مركزك التعليمي بشكل أنيق في زاوية السبورة وفي صور PNG وملفات PDF عند التصدير.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <label style="font-size:12.5px;font-weight:700;">اسم المدرسة أو المعلم</label>
+        <input id="schoolNameInput" type="text" placeholder="مثال: أكاديمية النور التعليمية"
+          style="height:38px;border-radius:10px;border:1px solid var(--card-border, #e2e8f0);background:var(--background, #f1f5f9);color:var(--foreground, #0f172a);padding:0 12px;font-size:13.5px;outline:none;" />
+        <label style="font-size:12.5px;font-weight:700;">لون الشارة</label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input id="schoolColorInput" type="color" value="#0d9488" style="width:42px;height:34px;border:none;background:none;cursor:pointer;" />
+          <span style="font-size:12px;color:var(--muted-foreground, #64748b);">اترك الاسم فارغاً لإخفاء الشارة</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button id="saveBrandBtn" class="icon-btn cta" style="flex:1;height:36px;">حفظ وإظهار على السبورة</button>
+          <button id="clearBrandBtn" class="icon-btn subtle-border" style="height:36px;">إخفاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About / Privacy / Sponsorship / Support Modal -->
+  <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <h3 style="margin:0;font-size:19px;font-weight:800;">عن سبّورتي والخصوصية والشراكات</h3>
+        <button class="icon-btn modal-close">✕</button>
+      </div>
+      <div style="display:grid;gap:12px;margin-top:14px;font-size:13px;line-height:1.65;">
+        <div class="info-box">
+          <div style="font-weight:800;margin-bottom:4px;">من نحن</div>
+          <p style="margin:0;color:var(--muted-foreground, #64748b);">سبّورتي (Saboora) سبورة إلكترونية عربية مجانية بدون إعلانات، مصممة خصيصاً للمعلمين والطلاب لتقديم شرح واضح وسلس على الكمبيوتر والتابلت والموبايل بدون الحاجة لتسجيل دخول.</p>
+        </div>
+        <div class="info-box">
+          <div style="font-weight:800;margin-bottom:4px;">سياسة الخصوصية</div>
+          <p style="margin:0;color:var(--muted-foreground, #64748b);">جميع رسوماتك وصفحاتك والصور التي ترفعها تُحفظ محلياً داخل متصفح جهازك فقط. لا نقوم بتتبعك أو بيع بياناتك أو عرض إعلانات خارجية مزعجة.</p>
+        </div>
+        <div class="info-box">
+          <div style="font-weight:800;margin-bottom:4px;">🏫 للمدارس، الرعاة، والنسخ الخاصة (White-label)</div>
+          <p style="margin:0;color:var(--muted-foreground, #64748b);">هل ترغب في نسخة من السبورة بشعار مدرستك ودومينك الخاص، أو رعاية تعليمية مباشرة داخل المنصة؟ يمكنك التواصل مع مالك الموقع عبر صفحة المشروع لتخصيص باقتك.</p>
+        </div>
+        <div class="info-box">
+          <div style="font-weight:800;margin-bottom:4px;">☕ ادعم تطوير السبورة</div>
+          <p style="margin:0 0 8px;color:var(--muted-foreground, #64748b);">سبّورتي خالية تماماً من الإعلانات وتُطوَّر باستمرار. عند الإطلاق التجاري يمكنك ربط رابط دعم اختياري هنا (مثل Buy Me a Coffee أو Moyasar / Tap Payments).</p>
+          <button id="supportToastBtn" class="icon-btn cta" style="height:32px;font-size:12px;">شكراً لدعمك — مشاركة رابط الموقع</button>
+        </div>
+      </div>
     </div>
   </div>
 
